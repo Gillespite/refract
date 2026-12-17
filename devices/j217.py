@@ -34,9 +34,10 @@ DEVICE = {
         "build": "19H12",
         "ipsw": "iPad_Spring_2019_15.7_19H12_Restore.ipsw",
         "rootfs_entry": "078-69783-013.dmg",
-        # 相对 ipsw/cache/derived；首次需 DFU 解密
-        "ibss": "extracted/j217ap_ios15/iBSS.j217.patched",
-        "ibec": "extracted/j217ap_ios15/iBEC.j217.dec",
+        # 相对 ipsw/cache/derived；15.7 的 iBoot 用 TheAppleWiki 密钥解密（不是 DFU 解密），
+        # 再用 usbliter8 的 iboot_patchfinder 打了 image4 bypass（只有这 2 条，boot-args/CTRR 没匹配）。
+        "ibss": "extracted/j217ap_ios15/iBSS.j217.patched.raw",
+        "ibec": "extracted/j217ap_ios15/iBEC.j217.patched.raw",
     },
     # 照 j81 的 iPadOS 15 布局占位（Wi-Fi，无基带）：要等实机 slots identify 确认。
     "slices": {"system": 1, "data": 2, "hardware": 3, "preboot": 4, "update": 5},

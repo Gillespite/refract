@@ -33,6 +33,14 @@
 - 对 j217 内核跑过一次 KPlooshFinder：trustcache / AMFI sha1 / vnode_lookup / shellcode area / ret0 gadget /
   vnode_getpath / vnode_getattr 都找到，`vnode_close` 没找到（打印了 `Patching completed successfully`，仍以 0 退出）；
   这一点还没细分到 patch 层。
+- 15.7 的 iBSS/iBEC/iBoot/LLB 已用 TheAppleWiki 的固件密钥（`reports/data/j217_15.7_firmware_keys.json`）解密并 LZFSE 解压。
+  四份 im4p 的 fourcc 是 ibss/ibec/ibot/illb、密文不同，但解密解压后是同一份 2,005,424 B 的 iBoot 镜像
+  （`iBoot-7459.140.15`）——15.7 这一代四个角色共用同一个 iBoot 镜像。
+- 用 `usbliter8ra1n/tools/iboot_patchfinder.py` 跑 15.7 iBSS/iBEC：只找到 **2 个 patch**（image4_validate_property_callback
+  的 bypass）；`CTRR lockdown — No CTRR MSR found`、`Boot-args pattern not found`。它是按 iOS 17–27 写的，
+  15.7 的 iBoot 模式不一样。`iBoot64Patcher` 能识别 iOS 15 iBoot，但 `-n` 在 unlock nvram 处失败；
+  不带 `-n` 在 patch_rsa_check 失败。已把只打了 image4 bypass 的 `iBSS.j217.patched.raw` /
+  `iBEC.j217.patched.raw` 放进 derived；**还缺 CTRR / boot-args 的 15.7 适配，不能直接当启动链用**。
 
 ## 挡在前面的三件事
 
@@ -55,7 +63,7 @@ kernel patchfinder + SSH ramdisk）、`usbliter8-iboot-patchfinder`、`usbliter8
 要做的事：
 1. 接 RP2350 板 → 设备进 DFU（**不要**用弄坏 LLB 的方式进 DFU）→ usbliter8 → 拔插回 Mac → 看到
    `CPID:8020 … PWND:[usbliter8]`；
-2. 用 `iboot_patchfinder.py` 处理 15.7 的 iBSS/iBEC（image4 校验绕过、CTRR lockdown NOP、boot-args 注入）；
+2. 15.7 的 iBSS/iBEC 已有 image4 bypass；还要按 15.7 适配 CTRR / boot-args 的 iBoot 补丁（现在的 patchfinder 没匹配上）；
 3. 改 `send_chain` 的 DFU 段：usbliter8ctl boot patched iBSS → iBEC → 其余沿用（或按 usbliter8ra1n 的 SSH ramdisk）；
 4. 现有 `im4m` / APTicket 签名要不要保留，要看 usbliter8 这条链的校验流程。
 
