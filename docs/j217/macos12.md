@@ -24,6 +24,9 @@
 
 - 实机：`iPad11,3` / `J217AP` / `t8020` / arm64e，iPadOS **26.7.3 (23H131)**，已激活，正常 USB 模式（非 DFU）。
 - 15.7 IPSW 已下载，sha256 与 ipsw.me 一致（见 README.md）；BuildManifest 的 `DeviceClass` 是 `j217ap`（2 条：Erase/Update）。
+- macOS 12.6（21G115）UniversalMac IPSW 也已下载并校验（14,081,739,387 B，sha256 与 ipsw.me 一致）；
+  取出 `kernelcache.release.mac13g.raw` 90,832,896 B（MH_MAGIC_64 arm64e）。
+  `ctx.ensure_derived()` 已跑通：j217_kernel / j217_dt / mac_kernel 三项 derived 都在。
 - 15.7 DeviceTree 与 KernelCache 已从 IPSW 取出并解包（`ipsw/cache/derived/extracted/j217ap_ios15/`）：
   - DT im4p 33,790 B → raw 193,980 B → `DeviceTree.j217ap.json` 476,499 B
   - KC im4p 16,973,009 B → raw 48,826,392 B，`file` 报 `Mach-O 64-bit executable arm64e`
