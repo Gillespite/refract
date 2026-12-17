@@ -2,6 +2,7 @@
 """Read-only Mac/Python/tool audit, usable even with the system Python 3.9."""
 import argparse
 import json
+import os
 from pathlib import Path
 import platform
 import subprocess
@@ -10,7 +11,6 @@ import sys
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 import refract_deps
-from core.context import load_target
 from core.host import MIN_PYTHON, host_arch, macho_arches, tool_issue, architecture_issue
 
 
@@ -103,8 +103,15 @@ def audit(target):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", default="n56-ios15")
+    parser.add_argument("--device", default=None,
+                        help="设备名（devices/ 下有多个时必选；不给时取 --target 的设备前缀）")
     parser.add_argument("--json", action="store_true", help="输出机器可读报告")
     args = parser.parse_args(argv)
+    # core.context 在 import 时就会按当前设备解析 state 目录：先定下设备再 import
+    os.environ.setdefault("REFRACT_DEVICE", args.device or args.target.rsplit("-", 1)[0])
+    if args.device:
+        os.environ["REFRACT_DEVICE"] = args.device
+    from core.context import load_target
     report = audit(load_target(args.target))
     if args.json:
         print(json.dumps(report, indent=2, ensure_ascii=False))

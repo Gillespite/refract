@@ -42,8 +42,9 @@ Each target is a device × system pair such as `n56-ios16` or `j81-macos12`. Dev
 | iPhone 6 Plus (`n56`) | A8 | iOS 12.5.8 | iOS 13.7, 14.8, 15.8.8, 16.7.16 | [docs/n56](docs/n56/README.md) (Chinese) |
 | iPhone 6 (`n61`) | A8 | iOS 12.5.8 | iOS 13.7, 14.8, 15.8.8, 16.7.16 | [docs/n61](docs/n61/README.md) (Chinese) |
 | iPad Air 2 (`j81`) | A8X | iPadOS 15.8.8 | macOS 12.6 | [docs/j81](docs/j81/macos12.md) (Chinese) |
+| iPad Air 3 (`j217`) | A12 | iPadOS 26.7.3 (installed) / 15.7 (port base) | macOS 12.6 WIP, not booted | [docs/j217](docs/j217/README.md) (Chinese) |
 
-Only iOS 16.7.16 on N61 has been verified on a device. 13.7, 14.8 and 15.8.8 are wired into the patch chain but have not been built or booted yet. macOS 12.6 on J81 runs on a device; its documentation lists what works and what doesn't.
+Only iOS 16.7.16 on N61 has been verified on a device. 13.7, 14.8 and 15.8.8 are wired into the patch chain but have not been built or booted yet. macOS 12.6 on J81 runs on a device; its documentation lists what works and what doesn't. The iPad Air 3 macOS 12.6 port is work in progress: only the device/input scaffolding exists, and it is not bootable yet.
 
 Each device's documentation lists the IPSWs every system needs, what works, and the technical notes.
 
